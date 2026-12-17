@@ -83,3 +83,11 @@ you fill the `NEXT_PUBLIC_...` values in `.env.example`.
 - Orders for SMM and Logs V2 depend on the supplier being online. If the
   supplier is down, HStora logs and numbers keep working.
 - The footer line "Powered by Sammy Media" is intentional. Leave it in.
+
+## Free Vercel plan (Hobby) note
+
+Hobby only allows scheduled jobs once a day, so `vercel.json` runs each job
+daily. On a Pro plan you can make SMM status sync and stock alerts run more
+often by changing their `schedule` in `vercel.json`
+(for example `*/30 * * * *` for `/api/cron/smm-sync`, `*/10 * * * *` for
+`/api/cron/stock-alerts`).

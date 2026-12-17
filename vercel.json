@@ -10,11 +10,11 @@
     },
     {
       "path": "/api/cron/stock-alerts",
-      "schedule": "*/10 * * * *"
+      "schedule": "0 9 * * *"
     },
     {
       "path": "/api/cron/smm-sync",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 12 * * *"
     }
   ]
 }
