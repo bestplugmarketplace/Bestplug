@@ -1,4 +1,4 @@
-# BestPlugMarketplace - Setup guide
+# BestPlugMarketplace - Setup guides
 
 A Next.js + MongoDB store for virtual numbers, SMM boosting, logs and premium
 services. Silver and green theme.
