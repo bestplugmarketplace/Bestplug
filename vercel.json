@@ -1,0 +1,20 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/sweep-numbers",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/provider-balances",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/stock-alerts",
+      "schedule": "*/10 * * * *"
+    },
+    {
+      "path": "/api/cron/smm-sync",
+      "schedule": "*/30 * * * *"
+    }
+  ]
+}

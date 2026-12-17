@@ -1,0 +1,9 @@
+node_modules/
+.env.local
+.next/
+.vercel
+.env*
+!.env.example
+
+# database backups contain customer data - never commit
+/backups/

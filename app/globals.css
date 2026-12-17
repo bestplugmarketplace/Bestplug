@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* Enables toggle-driven dark mode: any `dark:` Tailwind utility applies
+   when an ancestor (or the element itself) has the .dark class on <html>,
+   rather than only reacting to the OS-level prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #22c55e;
+  --color-primary-500: #16a34a;
+  --color-primary-600: #15803d;
+  --color-primary-700: #166534;
+  --color-primary-800: #14532d;
+  --color-primary-900: #052e16;
+
+  --color-cream-50: #f8fafb;
+  --color-cream-100: #eef1f4;
+  --color-cream-200: #e3e8ec;
+}
+
+:root {
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+  --primary-light: #22c55e;
+  --secondary: #1e293b;
+  --background: #eef1f4;
+  --foreground: #1a1a1a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+  /* Safety net: a single unbroken long string (product titles, etc.) on any
+     page can otherwise force the whole page into horizontal scroll on
+     mobile - this caps it at the viewport width no matter what overflows
+     inside, on top of the break-words/min-w-0 fixes on individual cards. */
+  overflow-x: hidden;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+  background-color: white;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.card {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e3e8ec;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+/* Dark mode overrides for the shared component classes above. Scope note:
+   this covers the persistent chrome (Navbar/Sidebar/BottomNav, via their
+   own dark: utility classes) and every use of these shared .card/
+   .btn-secondary/.input-field/body styles site-wide. Individual page
+   content that uses raw Tailwind utilities directly (bg-white, text-
+   gray-800, etc.) instead of these shared classes won't automatically
+   flip - that's a larger, incremental follow-up, not part of this pass. */
+.dark {
+  /* Deeper navy dark palette (applies to every dark:bg-gray-* utility) */
+  --color-gray-900: #0a0f1f;
+  --color-gray-800: #111a2e;
+  --color-gray-700: #1b2742;
+  --color-gray-600: #2b3a5c;
+}
+
+.dark body {
+  --background: #0a0f1f;
+  --foreground: #e2e8f0;
+}
+
+.dark .card {
+  background-color: #111a2e;
+  border-color: #1f2a44;
+}
+
+.dark .btn-secondary {
+  background-color: #111a2e;
+  color: #22c55e;
+}
+
+.dark .btn-secondary:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.dark .input-field {
+  background-color: #111a2e;
+  border-color: #1f2a44;
+  color: #e2e8f0;
+}
+
+/* Site-wide safety net: overrides the raw Tailwind gray/white/black
+   utility classes actually used across the app (counted directly from
+   the codebase - these are the ~15 highest-frequency classes, covering
+   the overwhelming majority of every page's text/background/border).
+   This is what actually fixes "text not showing" in dark mode - the
+   toggle mechanism itself was already correct, but individual pages'
+   raw utility classes (text-gray-800, bg-white, etc.) were never
+   getting an automatic dark equivalent, so text kept its light-mode
+   dark color on top of a now-dark background.
+   Deliberately does NOT touch colored semantic classes (text-red-600,
+   text-green-600, text-[#16a34a], bg-orange-*, etc.) - those stay
+   readable against a dark background as-is, and remapping them risks
+   breaking a status color's actual meaning (e.g. an error no longer
+   reading as red). This is a broad-strokes fix, not a bespoke per-page
+   palette - a full manual pass file-by-file remains a larger follow-up
+   if pixel-perfect dark theming is wanted later. */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-black {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-gray-400,
+.dark .text-gray-300 {
+  color: #64748b !important;
+}
+
+.dark .bg-white {
+  background-color: #111a2e !important;
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: #0a0f1f !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: #1f2a44 !important;
+}
+
+.dark .border-gray-50,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: #1f2a44 !important;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+
+/* Slide-in menu drawer */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in-left {
+  animation: slide-in-left 0.22s ease-out;
+}
+
+/* ---- Dark-mode safety net for pastel status colours -------------------
+   Many pages use light "-50/-100" backgrounds with dark "-700/-800" text for
+   status chips and notices (success, error, warning, info). On the dark navy
+   theme those turned into bright blocks. Scoped to .dark only, so light mode
+   is untouched, and the meaning of each colour (green = ok, red = error,
+   amber = warning, blue = info) is preserved. */
+.dark .bg-green-50,
+.dark .bg-green-100 { background-color: rgba(34, 197, 94, 0.14) !important; }
+.dark .bg-red-50,
+.dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.14) !important; }
+.dark .bg-amber-50,
+.dark .bg-amber-100,
+.dark .bg-yellow-50,
+.dark .bg-yellow-100 { background-color: rgba(245, 158, 11, 0.14) !important; }
+.dark .bg-blue-50,
+.dark .bg-blue-100 { background-color: rgba(59, 130, 246, 0.16) !important; }
+.dark .bg-purple-50,
+.dark .bg-purple-100,
+.dark .bg-indigo-100,
+.dark .bg-pink-100 { background-color: rgba(168, 85, 247, 0.16) !important; }
+.dark .bg-green-50,
+.dark .bg-green-100,
+.dark .bg-primary-50 { background-color: color-mix(in srgb, var(--primary) 16%, transparent) !important; }
+
+.dark .text-green-700,
+.dark .text-green-800,
+.dark .text-green-600 { color: #86efac !important; }
+.dark .text-red-700,
+.dark .text-red-800 { color: #fca5a5 !important; }
+.dark .text-amber-700,
+.dark .text-yellow-700 { color: #fcd34d !important; }
+.dark .text-blue-700,
+.dark .text-blue-800 { color: #93c5fd !important; }
+.dark .text-purple-700 { color: #d8b4fe !important; }
+.dark .text-green-700 { color: var(--primary-light) !important; }
+
+.dark .border-green-200 { border-color: rgba(34, 197, 94, 0.35) !important; }
+.dark .border-red-200 { border-color: rgba(239, 68, 68, 0.35) !important; }
+.dark .border-amber-200,
+.dark .border-yellow-200 { border-color: rgba(245, 158, 11, 0.35) !important; }
+.dark .border-blue-200 { border-color: rgba(59, 130, 246, 0.35) !important; }
+.dark .border-green-200 { border-color: color-mix(in srgb, var(--primary) 40%, transparent) !important; }
+
+/* Accessibility polish */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-slide-in-left,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Horizontal chip rows: hide the scrollbar but keep swipe scrolling */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* All Services sheet (components/BottomNav.tsx) */
+@keyframes sheetUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[sheetUp"] { animation: none !important; }
+}
